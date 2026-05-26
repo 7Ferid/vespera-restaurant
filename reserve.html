@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reservations — Vespera</title>
+<meta name="description" content="Reserve a table at Vespera. Private events, gift vouchers, and how to find us." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600&family=Italiana&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="top always-solid" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Vespera</a>
+    <div class="nav-links">
+      <a href="story.html">Story</a>
+      <a href="menu.html">Menu</a>
+      <a href="atmosphere.html">Atmosphere</a>
+      <a href="reserve.html" class="active">Visit</a>
+    </div>
+    <a href="reserve.html" class="nav-cta">Reserve</a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<header class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>Reservations</span>
+    </div>
+    <h1>Join us for <span class="italic">an evening.</span></h1>
+    <p class="lead">
+      Tables open two weeks in advance. We hold a small number of walk-ins each night,
+      first-come, at the bar.
+    </p>
+  </div>
+</header>
+
+<!-- BOOKING FORM -->
+<section class="menu-page-section">
+  <div class="container">
+    <div class="reserve-grid">
+      <div class="reserve-info">
+        <div class="section-eyebrow">
+          <span class="line"></span>
+          <span class="small-caps">Hours &amp; address</span>
+        </div>
+        <h2>The <span class="italic">essentials.</span></h2>
+        <p>
+          We hold tables two weeks in advance. Parties of six or more should write to us directly —
+          we'll find a way.
+        </p>
+        <ul style="list-style: none; margin: 32px 0;">
+          <li style="padding: 14px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between;">
+            <span style="text-transform: uppercase; letter-spacing: 0.18em; color: var(--ink-muted); font-size: 11px; font-weight: 500;">Tuesday — Thursday</span>
+            <span style="font-family: 'Cormorant Garamond', serif; font-size: 19px;">18:00 — 23:00</span>
+          </li>
+          <li style="padding: 14px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between;">
+            <span style="text-transform: uppercase; letter-spacing: 0.18em; color: var(--ink-muted); font-size: 11px; font-weight: 500;">Friday — Saturday</span>
+            <span style="font-family: 'Cormorant Garamond', serif; font-size: 19px;">18:00 — 24:00</span>
+          </li>
+          <li style="padding: 14px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between;">
+            <span style="text-transform: uppercase; letter-spacing: 0.18em; color: var(--ink-muted); font-size: 11px; font-weight: 500;">Sunday</span>
+            <span style="font-family: 'Cormorant Garamond', serif; font-size: 19px;">13:00 — 22:00</span>
+          </li>
+          <li style="padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between;">
+            <span style="text-transform: uppercase; letter-spacing: 0.18em; color: var(--ink-muted); font-size: 11px; font-weight: 500;">Monday</span>
+            <span style="font-family: 'Cormorant Garamond', serif; font-size: 19px; font-style: italic; color: var(--terracotta);">Closed, fishing.</span>
+          </li>
+        </ul>
+        <div style="margin-top: 32px;">
+          <div style="font-family: 'Italiana', serif; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 8px;">Find us</div>
+          <p style="font-family: 'Cormorant Garamond', serif; font-size: 22px; line-height: 1.4; color: var(--ink);">
+            14 Bayil Promenade<br />
+            Baku, Azerbaijan<br />
+            <span style="color: var(--terracotta);">+994 12 555 04 12</span>
+          </p>
+        </div>
+      </div>
+
+      <form class="reservation-form-light" onsubmit="handleSubmit(event)">
+        <div class="menu-block-head" style="text-align: left; margin-bottom: 32px;">
+          <h2 style="font-size: 36px; margin-bottom: 8px;">Book a <span class="italic">table.</span></h2>
+          <p style="font-size: 16px;">We confirm within two hours, with care.</p>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="r-name">Name</label>
+            <input type="text" id="r-name" required />
+          </div>
+          <div class="form-group">
+            <label for="r-phone">Phone</label>
+            <input type="tel" id="r-phone" required />
+          </div>
+          <div class="form-group full">
+            <label for="r-email">Email</label>
+            <input type="email" id="r-email" required />
+          </div>
+          <div class="form-group">
+            <label for="r-date">Date</label>
+            <input type="date" id="r-date" required />
+          </div>
+          <div class="form-group">
+            <label for="r-time">Time</label>
+            <select id="r-time" required>
+              <option value="">Select</option>
+              <option>18:00</option>
+              <option>18:30</option>
+              <option>19:00</option>
+              <option>19:30</option>
+              <option>20:00</option>
+              <option>20:30</option>
+              <option>21:00</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="r-guests">Party of</label>
+            <select id="r-guests" required>
+              <option value="">Select</option>
+              <option>1 guest</option>
+              <option>2 guests</option>
+              <option>3 guests</option>
+              <option>4 guests</option>
+              <option>5 guests</option>
+              <option>6+ guests (we'll call you)</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="r-notes">Special requests, allergies, occasion</label>
+            <textarea id="r-notes" rows="3"></textarea>
+          </div>
+        </div>
+        <button type="submit" class="form-submit">Request reservation</button>
+        <div class="form-note">We'll confirm within two hours.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVATE EVENTS -->
+<section id="private" class="menu-page-section alt">
+  <div class="container-narrow">
+    <div class="menu-block-head">
+      <div class="small-caps" style="margin-bottom: 12px;">— For larger parties —</div>
+      <h2>Private <span class="italic">events.</span></h2>
+      <p>Buyouts, anniversaries, wedding rehearsals, birthdays that deserve attention.</p>
+    </div>
+    <div class="story-block">
+      <p>
+        We host private events on Mondays — the night we'd otherwise be closed — and as full buyouts on Sundays.
+        For groups of fourteen or more, we'll set the long table or, in summer, the terrace.
+      </p>
+      <p>
+        Menus are bespoke. Lorenzo will sit with you for an hour, ask about the guest of honour,
+        and propose four or five courses that fit the room and the moment.
+      </p>
+      <p>
+        <strong>Capacity</strong> — long table seats twelve, terrace seats twenty in warm months, full buyout seats thirty-eight.
+        <br /><br />
+        <strong>Minimum spend</strong> — varies by night and party size. Write to us.
+        <br /><br />
+        <strong>Notice</strong> — we ask for three weeks where possible.
+      </p>
+    </div>
+    <div style="text-align: center; margin-top: 40px;">
+      <a href="mailto:events@vespera.az" class="btn btn-primary">Write to us about an event</a>
+    </div>
+  </div>
+</section>
+
+<!-- GIFT VOUCHERS -->
+<section id="gifts" class="menu-page-section">
+  <div class="container-narrow">
+    <div class="menu-block-head">
+      <div class="small-caps" style="margin-bottom: 12px;">— A gift —</div>
+      <h2>Vespera <span class="italic">vouchers.</span></h2>
+      <p>For the kind of evening you'd want to give someone.</p>
+    </div>
+    <div class="story-block">
+      <p>
+        Gift vouchers are issued for any amount, or for our six-course tasting menu for two
+        (€170, including a glass of prosecco on arrival).
+      </p>
+      <p>
+        Each voucher comes hand-lettered, in a small olive-paper envelope, with no expiry date.
+        We'll post them anywhere in Azerbaijan within a week, or hold them at the door for collection.
+      </p>
+    </div>
+    <div style="text-align: center; margin-top: 40px;">
+      <a href="mailto:hello@vespera.az?subject=Gift%20voucher" class="btn btn-primary">Order a voucher</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="menu-page-section alt">
+  <div class="container-narrow">
+    <div class="menu-block-head">
+      <h2>A few <span class="italic">questions.</span></h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary class="faq-question">How far in advance should I book?</summary>
+        <div class="faq-answer">
+          We open the book exactly two weeks ahead. For weekends, that morning is usually
+          the best chance. For Tuesdays and Wednesdays, you'll often get a table with a few days' notice.
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">What if I have allergies or dietary needs?</summary>
+        <div class="faq-answer">
+          Tell us when you book and we'll adapt the menu. We accommodate vegetarian, vegan, gluten-free,
+          and most allergies. We'll always be honest if a dish can't be done well within a restriction.
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">Do you take walk-ins?</summary>
+        <div class="faq-answer">
+          A few seats at the bar are held for walk-ins each night, on a first-come basis from 18:00.
+          Tuesdays and Wednesdays are the easiest nights to drop in.
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">What's your cancellation policy?</summary>
+        <div class="faq-answer">
+          We hold reservations with a card on file but don't charge a deposit for parties under six.
+          Cancellations or changes are free up to 24 hours before. After that, we charge €25 per guest
+          for no-shows — the cost of holding a table in a twelve-table room.
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">Is there parking?</summary>
+        <div class="faq-answer">
+          There are public spaces along Bayil Promenade and a paid garage two minutes walk away.
+          We're a short taxi from the city centre — it's the easier choice.
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">Are children welcome?</summary>
+        <div class="faq-answer">
+          Very much so, before 19:30. We have a small children's menu and patient waitstaff.
+          Later in the evening, the room is quieter and better suited to adult dinners.
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">Do you have a dress code?</summary>
+        <div class="faq-answer">
+          No code, but most guests come a little dressed up — it suits the room.
+          We've seen everything from linen shirts to evening gowns. Both have looked at home.
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Vespera</a>
+        <p>A small Italian restaurant on the Caspian coast. Candles, linen, and twelve tables since 2018.</p>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul>
+          <li>14 Bayil Promenade</li>
+          <li>Baku, Azerbaijan</li>
+          <li>+994 12 555 04 12</li>
+          <li><a href="mailto:hello@vespera.az">hello@vespera.az</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Discover</h4>
+        <ul>
+          <li><a href="story.html">Our story</a></li>
+          <li><a href="menu.html">The menu</a></li>
+          <li><a href="atmosphere.html">Atmosphere</a></li>
+          <li><a href="reserve.html">Reservations</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="reserve.html#private">Private events</a></li>
+          <li><a href="menu.html#wines">Wine list</a></li>
+          <li><a href="reserve.html#gifts">Gift vouchers</a></li>
+          <li><a href="story.html#press">Press &amp; reviews</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Vespera Ristorante. Crafted with care.</div>
+      <div class="social">
+        <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://resy.com" target="_blank" rel="noopener">Resy</a>
+        <a href="https://tripadvisor.com" target="_blank" rel="noopener">Tripadvisor</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) nav.classList.add('scrolled');
+  });
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = 'Sending...';
+    setTimeout(() => {
+      btn.textContent = '✓ Request received — we\'ll be in touch';
+      btn.style.background = 'var(--olive)';
+    }, 800);
+  }
+
+  const dateInput = document.getElementById('r-date');
+  if (dateInput) dateInput.min = new Date().toISOString().split('T')[0];
+</script>
+
+</body>
+</html>
